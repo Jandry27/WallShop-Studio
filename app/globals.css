@@ -403,7 +403,14 @@ a {
     justify-content: center;
     text-align: center;
     padding: calc(var(--spacing-xl) + 80px) var(--spacing-md) var(--spacing-lg);
-    background: linear-gradient(to bottom, rgba(5, 5, 5, 0.3) 0%, rgba(5, 5, 5, 1) 100%),
+    /* Triple gradient: dark top (navbar legibility) → transparent mid → dark bottom (text area) */
+    background:
+        linear-gradient(to bottom,
+            rgba(5, 5, 5, 0.75) 0%,
+            rgba(5, 5, 5, 0.15) 35%,
+            rgba(5, 5, 5, 0.05) 55%,
+            rgba(5, 5, 5, 1) 100%
+        ),
         url('/images/previews/1.jpg');
     background-size: cover;
     background-position: center;
@@ -438,7 +445,7 @@ a {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     gap: var(--spacing-lg);
-    padding-top: var(--spacing-lg);
+    padding-top: var(--spacing-xl); /* More breathing room after marquee */
     padding-bottom: var(--spacing-xl);
 }
 
@@ -450,6 +457,17 @@ a {
     box-shadow: var(--shadow-sm);
     border: 1px solid rgba(255, 255, 255, 0.05);
     transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Subtle dark vignette to soften white/gray mockup frames on dark background */
+.gallery-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    border-radius: var(--radius-lg);
+    box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.45);
 }
 
 .gallery-img {
@@ -543,21 +561,27 @@ a {
 .gallery-btn {
     display: inline-block;
     align-self: flex-start;
-    padding: 0.75rem 1.5rem;
-    background-color: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 0.75rem 1.75rem;
+    background-color: #ffffff;
+    border: none;
     border-radius: 30px;
-    color: white;
-    font-size: 0.85rem;
-    font-weight: 600;
+    color: #000000;
+    font-size: 0.75rem;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
-    transition: all 0.3s ease;
+    letter-spacing: 0.14em;
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    box-shadow: 0 4px 20px rgba(255, 255, 255, 0.15);
 }
 
 .gallery-item:hover .gallery-btn:hover {
+    background-color: rgba(255, 255, 255, 0.88);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(255, 255, 255, 0.25);
+}
+
+/* Legacy rule kept for specificity — actual hover handled above */
+.gallery-btn-unused {
     background-color: white;
     color: black;
 }
@@ -669,28 +693,29 @@ a {
         letter-spacing: 0.15em;
     }
 
-    /* ---- Gallery grid: 2 compact columns ---- */
+    /* ---- Gallery grid: 1 full-width column — mockups need horizontal space ---- */
     .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
+        grid-template-columns: 1fr;
+        gap: 16px;
         padding-top: var(--spacing-md);
         padding-bottom: var(--spacing-lg);
     }
 
-    /* Card: no border radius at top (image full bleed), info below */
+    /* Card */
     .gallery-item {
-        border-radius: 14px;
+        border-radius: 16px;
         overflow: hidden;
-        /* reset desktop hover styles */
         transform: none !important;
-        box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+        box-shadow: 0 6px 24px rgba(0,0,0,0.6);
     }
 
-    /* Image: fixed aspect ratio so all cards look uniform */
+    /* Image: full aspect ratio so the complete mockup (laptop/phone) is always visible */
     .gallery-img {
         width: 100%;
-        height: 200px;
-        object-fit: cover;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        object-fit: contain;        /* Never crop — show the whole mockup */
+        background-color: #0a0a0a; /* Dark fill for letterbox gaps */
         border-radius: 0;
         transition: none;
         display: block;
@@ -735,18 +760,31 @@ a {
 
     .gallery-info-mobile .m-btn {
         display: inline-block;
-        margin-top: 8px;
-        padding: 7px 0;
-        background: white;
-        color: black;
+        margin-top: 10px;
+        padding: 9px 0;
+        background: #ffffff;
+        color: #000000;
         border-radius: 30px;
-        font-size: 0.7rem;
+        font-size: 0.68rem;
         font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.12em;
+        letter-spacing: 0.14em;
         text-align: center;
         width: 100%;
-        transition: background 0.2s, color 0.2s;
+        box-shadow: 0 2px 12px rgba(255,255,255,0.12);
+        transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .gallery-info-mobile .m-btn:active {
+        background: rgba(255,255,255,0.85);
+        transform: scale(0.97);
+    }
+
+    /* Vignette confined to image area */
+    .gallery-item::before {
+        height: auto;
+        aspect-ratio: 16 / 10;
+        box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.35);
     }
 
     /* ---- Marquee ---- */
