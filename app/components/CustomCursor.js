@@ -3,19 +3,21 @@
 import { useEffect, useState } from 'react';
 
 export default function CustomCursor() {
-  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const [position, setPosition] = useState({ x: -100, y: -100 }); // Off-screen by default
   const [isPointer, setIsPointer] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
 
   useEffect(() => {
-    // Solo activar en escritorio
-    if (window.matchMedia("(max-width: 768px)").matches) return;
+    // Only activate on pointer/hover capable devices (desktop)
+    const mediaQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+    if (!mediaQuery.matches) return; // Exit early on touch/mobile devices
+    setIsDesktop(true);
 
     const moveCursor = (e) => {
       setPosition({ x: e.clientX, y: e.clientY });
     };
 
     const handleMouseOver = (e) => {
-      // Si el elemento es clickeable, el cursor se expande (efecto imán/puntero)
       if (
         e.target.tagName.toLowerCase() === 'a' ||
         e.target.tagName.toLowerCase() === 'button' ||
@@ -38,12 +40,15 @@ export default function CustomCursor() {
     };
   }, []);
 
+  // Don't render anything on touch/mobile devices
+  if (!isDesktop) return null;
+
   return (
-    <div 
+    <div
       className={`custom-cursor ${isPointer ? 'cursor-pointer-active' : ''}`}
       style={{
         left: `${position.x}px`,
-        top: `${position.y}px`
+        top: `${position.y}px`,
       }}
     />
   );

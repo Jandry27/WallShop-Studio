@@ -1,6 +1,7 @@
 import "../globals.css";
 import { getDictionary } from "../dictionaries";
 import CustomCursor from "../components/CustomCursor";
+import MobileNav from "../components/MobileNav";
 
 export const metadata = {
   title: "WallShop Studio - Premium Wallpapers",
@@ -20,14 +21,20 @@ export default async function RootLayout({ children, params }) {
       </head>
       <body suppressHydrationWarning>
         <CustomCursor />
+
         {/* Navbar */}
         <header className="navbar">
           <div className="container navbar-content">
             <a href={`/${lang}`} className="logo">WALLSHOP STUDIO</a>
+
+            {/* Desktop nav links */}
             <nav className="nav-links">
-              <a href="#" className="nav-link">{dict.nav.collection}</a>
-              <a href="#" className="nav-link">{dict.nav.about}</a>
+              <a href={`/${lang}`} className="nav-link">{dict.nav.collection}</a>
+              <a href={`/${lang}/contact`} className="nav-link">{dict.nav.about}</a>
             </nav>
+
+            {/* Mobile hamburger + full-screen menu */}
+            <MobileNav lang={lang} dict={dict} />
           </div>
         </header>
 
