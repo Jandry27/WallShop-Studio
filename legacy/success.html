@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Gracias por tu compra! - WallShop Studio</title>
+    
+    <!-- Google Fonts: Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css?v=2">
+    
+    <style>
+        .success-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: var(--spacing-xl) 0;
+        }
+        
+        .success-icon {
+            font-size: 4rem;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .download-box {
+            background-color: #f9f9f9;
+            border: 1px solid var(--border-color);
+            padding: var(--spacing-lg);
+            margin: var(--spacing-md) 0;
+        }
+        
+        .download-preview {
+            width: 150px;
+            height: auto;
+            margin: 0 auto var(--spacing-md);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container navbar-content">
+            <a href="index.html" class="logo">WALLSHOP STUDIO</a>
+        </div>
+    </header>
+
+    <!-- Success Section -->
+    <section class="section" style="margin-top: 80px;">
+        <div class="container">
+            <div class="success-content">
+                <div class="success-icon">✨</div>
+                <h1 class="section-title" style="margin-bottom: 1rem;">¡Pago Exitoso!</h1>
+                <p class="product-description">Gracias por apoyar el arte digital. Tu fondo de pantalla premium está listo para descargar.</p>
+                
+                <div class="download-box">
+                    <img src="" alt="Preview" id="success-preview" class="download-preview" style="display: none;">
+                    <h3 id="success-product-name" style="margin-bottom: 1rem;">Cargando tu compra...</h3>
+                    
+                    <a href="#" class="btn btn-primary" id="btn-download" download style="display: none;">Descargar Fondo en 4K</a>
+                </div>
+                
+                <a href="index.html" class="btn btn-outline" style="margin-top: 2rem;">Volver a la galería</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script type="module">
+        import { db } from './js/firebase-config.js';
+        import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('product');
+            
+            if(productId) {
+                try {
+                    const docRef = doc(db, "products", productId);
+                    const docSnap = await getDoc(docRef);
+
+                    if (docSnap.exists()) {
+                        const product = docSnap.data();
+                        document.getElementById('success-product-name').textContent = product.title;
+                        document.getElementById('success-preview').src = product.imageThumb;
+                        document.getElementById('success-preview').style.display = 'block';
+                        
+                        const btnDownload = document.getElementById('btn-download');
+                        btnDownload.href = product.fileUrl; // Direct link to high-res
+                        btnDownload.style.display = 'inline-block';
+                    } else {
+                        document.getElementById('success-product-name').textContent = "Producto no encontrado.";
+                    }
+                } catch (error) {
+                    console.error("Error obteniendo producto:", error);
+                    document.getElementById('success-product-name').textContent = "Error al cargar la descarga.";
+                }
+            } else {
+                document.getElementById('success-product-name').textContent = "Tu archivo de descarga";
+                document.getElementById('btn-download').style.display = 'inline-block';
+            }
+        });
+    </script>
+</body>
+</html>

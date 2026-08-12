@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Producto - WallShop Studio</title>
+    
+    <!-- Google Fonts: Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css?v=2">
+</head>
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container navbar-content">
+            <a href="index.html" class="logo">WALLSHOP STUDIO</a>
+            <nav class="nav-links">
+                <a href="index.html#gallery" class="nav-link">Colección</a>
+                <a href="index.html#about" class="nav-link">Acerca de</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Product Section -->
+    <section class="section">
+        <div class="container">
+            <div class="product-layout">
+                <!-- Imagen del Producto -->
+                <div class="product-image-container">
+                    <img src="" alt="Fondo de Pantalla" id="product-img" class="product-image">
+                </div>
+                
+                <!-- Detalles del Producto -->
+                <div class="product-details">
+                    <div class="product-breadcrumb">
+                        <a href="index.html">Inicio</a> / <span id="product-category-breadcrumb">Categoría</span>
+                    </div>
+                    
+                    <h1 class="product-title" id="product-name">Nombre del Fondo</h1>
+                    <div class="product-price">$1.00 USD</div>
+                    
+                    <p class="product-description" id="product-desc">
+                        Fondo de pantalla de alta resolución (4K) diseñado con atención al detalle. Perfecto para darle un toque premium a tu dispositivo.
+                    </p>
+                    
+                    <div class="product-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">Resolución</span>
+                            <span class="meta-value">4K (3840 x 2160)</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Formato</span>
+                            <span class="meta-value">JPG / PNG Alto Rango</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Entrega</span>
+                            <span class="meta-value">Descarga inmediata</span>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-actions">
+                        <!-- Botón Principal de Compra (Redirige a Gumroad/Stripe) -->
+                        <a href="#" class="btn btn-primary btn-block" id="btn-stripe">Comprar Fondo ($1.00 USD)</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h3>WALLSHOP STUDIO</h3>
+                <p>Fondos de pantalla de alta calidad.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#">Términos de servicio</a>
+                <a href="#">Privacidad</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 WallShop Studio. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="js/product.js"></script>
+</body>
+</html>
